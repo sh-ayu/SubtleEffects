@@ -1,0 +1,22 @@
+format = 4
+id = "github.com/sh-ayu/SubtleEffects"
+version = "0.1.0"
+
+[info]
+name = "SubtleEffects"
+description = "Small ambient particle details for Minecraft Bedrock: fireflies, embers, steam, feathers, Zzz, slime splats and anvil sparks."
+tags = ["visual", "immersive"]
+logo = "https://raw.githubusercontent.com/sh-ayu/SubtleEffects/main/assets/icon.png"
+
+[[variants.""]]
+side = "client"
+platform = "win-x64"
+preserve = ["mods/SubtleEffects/config/"]
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina#client" = "26.60.*"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://{{id}}/releases/download/v{{version}}/SubtleEffects-client-windows-x64.zip"]
+place = [{ src = "SubtleEffects/", dest = "mods/SubtleEffects/" }]

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AFAlimru/ModMenuBE/main/schema/modmenu.schema.json",
+  "authors": [
+    "sh-ayu"
+  ],
+  "license": "MIT",
+  "icon": "icon.png",
+  "badges": [
+    "client"
+  ],
+  "lip": "github.com/sh-ayu/SubtleEffects",
+  "links": {
+    "source": "https://github.com/sh-ayu/SubtleEffects"
+  },
+  "config": {
+    "files": [
+      {
+        "path": "config/config.json",
+        "hidden": [
+          "version"
+        ],
+        "listedOnly": true,
+        "restartRequired": false,
+        "sections": [
+          {
+            "title": {
+              "en_US": "General",
+              "ja_JP": "全般"
+            },
+            "options": [
+              {
+                "key": "enabled",
+                "label": {
+                  "en_US": "Enabled",
+                  "ja_JP": "有効"
+                }
+              },
+              {
+                "key": "density",
+                "label": {
+                  "en_US": "Density",
+                  "ja_JP": "密度"
+                },
+                "description": {
+                  "en_US": "Multiplier for how often effects spawn. 0 to 4.",
+                  "ja_JP": "演出が出る頻度の倍率。0〜4"
+                },
+                "min": 0,
+                "max": 4,
+                "step": 0.25
+              },
+              {
+                "key": "maxParticles",
+                "label": {
+                  "en_US": "Maximum particles",
+                  "ja_JP": "パーティクルの上限"
+                },
+                "min": 50,
+                "max": 4000,
+                "step": 50
+              },
+              {
+                "key": "radius",
+                "label": {
+                  "en_US": "Block search radius",
+                  "ja_JP": "ブロックを探す半径"
+                },
+                "min": 4,
+                "max": 32,
+                "step": 1
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Effects",
+              "ja_JP": "演出"
+            },
+            "options": [
+              {
+                "key": "fireflies",
+                "label": {
+                  "en_US": "Fireflies at night",
+                  "ja_JP": "夜のホタル"
+                }
+              },
+              {
+                "key": "maxFireflies",
+                "label": {
+                  "en_US": "Maximum fireflies",
+                  "ja_JP": "ホタルの上限"
+                },
+                "min": 0,
+                "max": 300,
+                "step": 5
+              },
+              {
+                "key": "campfireEmbers",
+                "label": {
+                  "en_US": "Campfire embers",
+                  "ja_JP": "焚き火の火の粉"
+                }
+              },
+              {
+                "key": "fireEmbers",
+                "label": {
+                  "en_US": "Fire embers",
+                  "ja_JP": "火の火の粉"
+                }
+              },
+              {
+                "key": "lavaSteam",
+                "label": {
+                  "en_US": "Steam where lava meets water",
+                  "ja_JP": "溶岩と水が触れる場所の蒸気"
+                }
+              },
+              {
+                "key": "chickenFeathers",
+                "label": {
+                  "en_US": "Feathers from hurt chickens",
+                  "ja_JP": "ニワトリの羽"
+                }
+              },
+              {
+                "key": "sleepingZzz",
+                "label": {
+                  "en_US": "Zzz above sleepers",
+                  "ja_JP": "寝ている相手のZzz"
+                }
+              },
+              {
+                "key": "slimeTrails",
+                "label": {
+                  "en_US": "Slime landing splats",
+                  "ja_JP": "スライムの着地跡"
+                }
+              },
+              {
+                "key": "anvilSparks",
+                "label": {
+                  "en_US": "Anvil sparks",
+                  "ja_JP": "金床の火花"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
