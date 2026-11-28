@@ -39,7 +39,7 @@ LeviLauncher では [SubtleEffects をインストール](levilauncher://install
 | `maxParticles` | `600` | パーティクル全体の上限です（50〜4000）。 |
 | `radius` | `14` | 周りのブロックを探す半径です（4〜32）。 |
 | `fireflies` | `true` | 夜のホタル。 |
-| `maxFireflies` | `90` | ホタルの上限です（0〜300）。 |
+| `maxFireflies` | `45` | ホタルの上限です（0〜300）。 |
 | `campfireEmbers` | `true` | 焚き火の火の粉。 |
 | `fireEmbers` | `true` | 火の火の粉。 |
 | `lavaSteam` | `true` | 溶岩と水が触れる場所の蒸気。 |

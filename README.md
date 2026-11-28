@@ -39,7 +39,7 @@ SubtleEffects creates `mods/SubtleEffects/config/config.json` when it first load
 | `maxParticles` | `600` | Total particle limit, from 50 to 4000. |
 | `radius` | `14` | How far around you blocks are searched, from 4 to 32. |
 | `fireflies` | `true` | Fireflies at night. |
-| `maxFireflies` | `90` | Firefly limit, from 0 to 300. |
+| `maxFireflies` | `45` | Firefly limit, from 0 to 300. |
 | `campfireEmbers` | `true` | Embers from campfires. |
 | `fireEmbers` | `true` | Embers from fire. |
 | `lavaSteam` | `true` | Steam where lava meets water. |

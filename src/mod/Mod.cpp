@@ -87,7 +87,7 @@
 namespace subtle {
 
 struct Config {
-    int   version         = 2;
+    int   version         = 3;
     bool  enabled         = true;
     bool  textures        = true;
     bool  debug           = false;
@@ -95,7 +95,7 @@ struct Config {
     float density         = 1.0f;
     float radius          = 14.0f;
     bool  fireflies       = true;
-    int   maxFireflies    = 90;
+    int   maxFireflies    = 45;
     bool  campfireEmbers  = true;
     bool  fireEmbers      = true;
     bool  lavaSteam       = true;
@@ -209,7 +209,7 @@ void loadSettings() {
         std::filesystem::create_directories(configPath.parent_path());
         auto updater = [](Config& cfg, nlohmann::ordered_json& data) {
             int const old = data.contains("version") && data["version"].is_number_integer() ? data["version"].get<int>() : 0;
-            if (old < 2) data.erase("maxFireflies"); // 0.1.0 default was too sparse
+            if (old < 3) data.erase("maxFireflies"); // retuned default after in-game testing
             return ll::config::defaultConfigUpdater(cfg, data);
         };
         bool const upToDate = ll::config::loadConfig(loaded, configPath, updater);
@@ -318,13 +318,13 @@ void emitFromSource(Source const& source) {
     switch (source.category) {
     case BlockCategory::Campfire:
     case BlockCategory::SoulCampfire:
-        if (rng.chance(0.09f * d)) {
-            emitEmbers(source.emitAt, source.category == BlockCategory::SoulCampfire, rng.chance(0.3f) ? 2 : 1, rng, spawnBuffer);
+        if (rng.chance(0.16f * d)) {
+            emitEmbers(source.emitAt, source.category == BlockCategory::SoulCampfire, rng.chance(0.4f) ? 2 : 1, rng, spawnBuffer);
         }
         break;
     case BlockCategory::Fire:
     case BlockCategory::SoulFire:
-        if (rng.chance(0.05f * d)) emitEmbers(source.emitAt, source.category == BlockCategory::SoulFire, 1, rng, spawnBuffer);
+        if (rng.chance(0.08f * d)) emitEmbers(source.emitAt, source.category == BlockCategory::SoulFire, 1, rng, spawnBuffer);
         break;
     case BlockCategory::Lava:
         if (rng.chance(0.14f * d)) emitSteam(source.emitAt, rng.chance(0.4f) ? 2 : 1, rng, spawnBuffer);
@@ -360,7 +360,7 @@ void sampleBlocks(LocalPlayer& player, Level& level) {
         if (category == BlockCategory::None || category == BlockCategory::Water) continue;
 
         if (category == BlockCategory::FireflyPlant) {
-            if (night > 0.0f && particles.count(Kind::Firefly) < fireflyCap && rng.chance(0.35f * settings.density)) {
+            if (night > 0.0f && particles.count(Kind::Firefly) < fireflyCap && rng.chance(0.18f * settings.density)) {
                 Vec const at{x + rng.range(0.1f, 0.9f), y + rng.range(0.4f, 1.8f), z + rng.range(0.1f, 0.9f)};
                 particles.add(makeFirefly(at, rng));
             }
@@ -405,10 +405,10 @@ Vec boxCenter(Actor const& actor) {
 void featherBurst(Actor const& actor) {
     if (!settings.chickenFeathers) return;
     std::uint64_t const id = actor.getRuntimeID().rawID;
-    if (!cooldowns.ready(eventKey(Kind::Feather, id), ticks, 8)) return;
+    if (!cooldowns.ready(eventKey(Kind::Feather, id), ticks, 20)) return;
     auto const& box    = actor.getAABB();
     float const spread = std::max(0.1f, (box.max.x - box.min.x) * 0.4f);
-    int const   count  = std::max(1, static_cast<int>(std::lround(rng.range(5.0f, 8.0f) * settings.density)));
+    int const   count  = std::max(1, static_cast<int>(std::lround(rng.range(2.0f, 4.0f) * settings.density)));
     emitFeathers(boxCenter(actor), spread, count, rng, spawnBuffer);
 }
 
@@ -773,7 +773,9 @@ void buildSprite(Particle const& p, Vec rel, Basis const& basis, QuadBuilder& gl
         break;
     case Kind::Ember:
     case Kind::SoulEmber:
-        billboard(glow, basis, rel, s * 2.4f, 0.0f, Sprite::Ember, rgb, a);
+        billboard(glow, basis, rel, s * 5.0f, 0.0f, Sprite::Glow, rgb, a * 0.45f);
+        billboard(glow, basis, rel, s * 3.0f, 0.0f, Sprite::Ember, rgb, a);
+        billboard(glow, basis, rel, s * 1.1f, 0.0f, Sprite::Ember, 0xfff4c0, a * 0.9f);
         break;
     case Kind::Spark: {
         float vx = dot(p.vel, basis.right), vy = dot(p.vel, basis.up);

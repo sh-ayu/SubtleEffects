@@ -136,7 +136,7 @@ float alphaOf(Particle const& p) {
     }
     case Kind::Ember:
     case Kind::SoulEmber: {
-        float const flicker = 0.75f + 0.25f * std::sin((p.age * 9.0f + p.seed) * kTau);
+        float const flicker = 0.85f + 0.15f * std::sin((p.age * 9.0f + p.seed) * kTau);
         return envelope(p, 0.05f, 0.5f) * flicker;
     }
     case Kind::Steam:
