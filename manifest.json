@@ -1,7 +1,7 @@
 {
   "name": "SubtleEffects",
   "entry": "SubtleEffects.dll",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "native",
   "platform": "client",
   "description": "Small ambient particle details: fireflies, embers, steam, feathers, Zzz, slime trails and anvil sparks."

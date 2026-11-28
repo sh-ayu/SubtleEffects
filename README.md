@@ -12,7 +12,7 @@ Everything is drawn on your client. The mod adds no blocks or items, needs no re
 
 This release targets Minecraft Bedrock for Windows x64 **1.26.60.5** with **LeviLamina Client 26.60.9**.
 
-In LeviLauncher, use [Install SubtleEffects](levilauncher://install/github.com/sh-ayu/SubtleEffects?version=0.1.0). For a manual install, download `SubtleEffects-client-windows-x64.zip` from [Releases](https://github.com/sh-ayu/SubtleEffects/releases), extract the `SubtleEffects` folder into your instance's `mods` folder, and start the game.
+In LeviLauncher, use [Install SubtleEffects](levilauncher://install/github.com/sh-ayu/SubtleEffects?version=1.0.0). For a manual install, download `SubtleEffects-client-windows-x64.zip` from [Releases](https://github.com/sh-ayu/SubtleEffects/releases), extract the `SubtleEffects` folder into your instance's `mods` folder, and start the game.
 
 ## Effects
 

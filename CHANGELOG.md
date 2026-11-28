@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0] - Unreleased
+## [1.0.0] - Unreleased
 
 First public release for Minecraft Bedrock 1.26.60.5 and LeviLamina Client 26.60.9 on Windows x64.
 

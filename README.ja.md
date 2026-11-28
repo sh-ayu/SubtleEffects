@@ -12,7 +12,7 @@ SubtleEffects は、Minecraft 統合版にささやかな演出を足す MOD で
 
 Windows x64 版 Minecraft 統合版 **1.26.60.5** と **LeviLamina Client 26.60.9** 向けです。
 
-LeviLauncher では [SubtleEffects をインストール](levilauncher://install/github.com/sh-ayu/SubtleEffects?version=0.1.0) から導入できます。手動で入れる場合は、[Releases](https://github.com/sh-ayu/SubtleEffects/releases) から `SubtleEffects-client-windows-x64.zip` をダウンロードし、中の `SubtleEffects` フォルダーをインスタンスの `mods` フォルダーに展開してから、ゲームを起動してください。
+LeviLauncher では [SubtleEffects をインストール](levilauncher://install/github.com/sh-ayu/SubtleEffects?version=1.0.0) から導入できます。手動で入れる場合は、[Releases](https://github.com/sh-ayu/SubtleEffects/releases) から `SubtleEffects-client-windows-x64.zip` をダウンロードし、中の `SubtleEffects` フォルダーをインスタンスの `mods` フォルダーに展開してから、ゲームを起動してください。
 
 ## 演出
 
