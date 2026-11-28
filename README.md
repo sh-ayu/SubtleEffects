@@ -21,7 +21,7 @@ In LeviLauncher, use [Install SubtleEffects](levilauncher://install/github.com/s
 | Fireflies | At night in the Overworld, above grass, ferns and flowers, while it isn't raining. They fade in at dusk and out before dawn. |
 | Campfire embers | Above lit campfires. Soul campfires throw blue embers. |
 | Fire embers | Above fire and soul fire. |
-| Steam | Where lava touches water. |
+| Steam | Where lava touches water, and when water puts out lava or fire. |
 | Feathers | When a chicken takes damage. |
 | Zzz | Above sleeping players and mobs (not yourself). |
 | Slime splats | Where a slime lands. They fade after a few seconds. |
@@ -34,11 +34,12 @@ SubtleEffects creates `mods/SubtleEffects/config/config.json` when it first load
 | Key | Default | Description |
 | --- | --- | --- |
 | `enabled` | `true` | Show all effects. |
+| `textures` | `true` | Draw the pixel-art sprites. Turn off to draw plain shapes. |
 | `density` | `1.0` | How often effects spawn, from 0 to 4. |
 | `maxParticles` | `600` | Total particle limit, from 50 to 4000. |
 | `radius` | `14` | How far around you blocks are searched, from 4 to 32. |
 | `fireflies` | `true` | Fireflies at night. |
-| `maxFireflies` | `40` | Firefly limit, from 0 to 300. |
+| `maxFireflies` | `90` | Firefly limit, from 0 to 300. |
 | `campfireEmbers` | `true` | Embers from campfires. |
 | `fireEmbers` | `true` | Embers from fire. |
 | `lavaSteam` | `true` | Steam where lava meets water. |
@@ -46,6 +47,7 @@ SubtleEffects creates `mods/SubtleEffects/config/config.json` when it first load
 | `sleepingZzz` | `true` | Zzz above sleepers. |
 | `slimeTrails` | `true` | Slime landing splats. |
 | `anvilSparks` | `true` | Sparks from anvils. |
+| `debug` | `false` | Write particle and source counts to the log every 5 seconds. |
 
 If you notice a frame-rate drop, lower `density`, `radius` or `maxParticles`.
 

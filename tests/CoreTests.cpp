@@ -1,7 +1,9 @@
 #include "core/Particles.h"
+#include "core/Sprites.h"
 
 #include <cmath>
 #include <cstdio>
+#include <fstream>
 #include <vector>
 
 using namespace subtle;
@@ -165,9 +167,32 @@ void testCooldowns() {
     check(blockKey(5, 70, -9) == blockKey(5, 70, -9), "block key is stable");
 }
 
+void testSprites(char const* dumpPath) {
+    auto const atlas = buildAtlas();
+    check(atlas.size() == static_cast<std::size_t>(kAtlasWidth) * kAtlasHeight * 4, "atlas size");
+    for (int s = 0; s < kSpriteCount; ++s) {
+        int opaque = 0, cornerAlpha = 0;
+        for (int y = 0; y < kCell; ++y)
+            for (int x = 0; x < kCell; ++x) {
+                auto const a = atlas[(static_cast<std::size_t>(y) * kAtlasWidth + s * kCell + x) * 4 + 3];
+                if (a > 0) ++opaque;
+                if ((x == 0 || x == kCell - 1) && (y == 0 || y == kCell - 1)) cornerAlpha += a;
+            }
+        check(opaque > 4, "every sprite has pixels");
+        check(cornerAlpha == 0, "sprite corners are transparent");
+        auto const uv = uvOf(static_cast<Sprite>(s));
+        check(uv.u0 < uv.u1 && uv.v0 < uv.v1 && uv.u0 >= 0.0f && uv.u1 <= 1.0f, "uv rect is ordered and in range");
+    }
+    check(uvOf(Sprite::Glow).u1 <= uvOf(Sprite::Ember).u0, "sprites do not overlap");
+    if (dumpPath) {
+        std::ofstream out(dumpPath, std::ios::binary);
+        out.write(reinterpret_cast<char const*>(atlas.data()), static_cast<std::streamsize>(atlas.size()));
+    }
+}
+
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
     testClassifier();
     testNight();
     testCapacityAndCounts();
@@ -175,6 +200,7 @@ int main() {
     testMotion();
     testColors();
     testCooldowns();
+    testSprites(argc > 1 ? argv[1] : nullptr);
     std::printf("%d/%d checks passed\n", checks - failures, checks);
     return failures == 0 ? 0 : 1;
 }

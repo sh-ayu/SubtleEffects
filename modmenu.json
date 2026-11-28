@@ -36,6 +36,17 @@
                 }
               },
               {
+                "key": "textures",
+                "label": {
+                  "en_US": "Pixel-art sprites",
+                  "ja_JP": "ドット絵のテクスチャ"
+                },
+                "description": {
+                  "en_US": "Turn off to draw plain shapes instead.",
+                  "ja_JP": "オフにすると単色の図形で描きます"
+                }
+              },
+              {
                 "key": "density",
                 "label": {
                   "en_US": "Density",
@@ -68,6 +79,17 @@
                 "min": 4,
                 "max": 32,
                 "step": 1
+              },
+              {
+                "key": "debug",
+                "label": {
+                  "en_US": "Debug log",
+                  "ja_JP": "デバッグログ"
+                },
+                "description": {
+                  "en_US": "Writes particle and source counts to the log every 5 seconds.",
+                  "ja_JP": "5秒ごとにパーティクル数と発生源の数をログに出します"
+                }
               }
             ]
           },

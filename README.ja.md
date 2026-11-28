@@ -21,7 +21,7 @@ LeviLauncher では [SubtleEffects をインストール](levilauncher://install
 | ホタル | オーバーワールドの夜、草・シダ・花の上。雨の間は出ません。夕方から少しずつ増え、夜明け前に消えていきます。 |
 | 焚き火の火の粉 | 火がついている焚き火の上。魂の焚き火からは青い火の粉が出ます。 |
 | 火の火の粉 | 火と魂の火の上。 |
-| 蒸気 | 溶岩と水が触れる場所。 |
+| 蒸気 | 溶岩と水が触れる場所と、水で溶岩や火が消えたとき。 |
 | 羽 | ニワトリがダメージを受けたとき。 |
 | Zzz | 寝ているプレイヤーやモブの頭上（自分は除く）。 |
 | スライムの着地跡 | スライムが着地した場所。数秒で消えます。 |
@@ -34,11 +34,12 @@ LeviLauncher では [SubtleEffects をインストール](levilauncher://install
 | キー | 既定値 | 説明 |
 | --- | --- | --- |
 | `enabled` | `true` | すべての演出を表示します。 |
+| `textures` | `true` | ドット絵のテクスチャで描きます。オフにすると単色の図形になります。 |
 | `density` | `1.0` | 演出が出る頻度の倍率です（0〜4）。 |
 | `maxParticles` | `600` | パーティクル全体の上限です（50〜4000）。 |
 | `radius` | `14` | 周りのブロックを探す半径です（4〜32）。 |
 | `fireflies` | `true` | 夜のホタル。 |
-| `maxFireflies` | `40` | ホタルの上限です（0〜300）。 |
+| `maxFireflies` | `90` | ホタルの上限です（0〜300）。 |
 | `campfireEmbers` | `true` | 焚き火の火の粉。 |
 | `fireEmbers` | `true` | 火の火の粉。 |
 | `lavaSteam` | `true` | 溶岩と水が触れる場所の蒸気。 |
@@ -46,6 +47,7 @@ LeviLauncher では [SubtleEffects をインストール](levilauncher://install
 | `sleepingZzz` | `true` | 寝ている相手の Zzz。 |
 | `slimeTrails` | `true` | スライムの着地跡。 |
 | `anvilSparks` | `true` | 金床の火花。 |
+| `debug` | `false` | 5秒ごとにパーティクル数と発生源の数をログに出します。 |
 
 FPS が下がる場合は、`density`、`radius`、`maxParticles` を下げてください。
 
